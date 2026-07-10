@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  @apply bg-cream text-ink dark:bg-navy-950 dark:text-cream;
+}
+
+::selection {
+  @apply bg-gold-300 text-navy-900;
+}
+
+:focus-visible {
+  outline: 3px solid #c89b3c;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-cream dark:bg-navy-950;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-navy-300 dark:bg-navy-700 rounded-full;
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+}
+
+.section-py {
+  @apply py-16 md:py-24;
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-gold-500 dark:text-gold-300;
+}
+
+.eyebrow::before {
+  content: "";
+  @apply block h-px w-8 bg-gold-400;
+}
+
+.section-title {
+  @apply font-display text-3xl md:text-4xl lg:text-[2.75rem] leading-tight text-navy-900 dark:text-white;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm bg-gold-400 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-navy-900 shadow-card transition-all duration-300 hover:bg-gold-500 hover:shadow-card-hover active:scale-[0.98];
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border-2 border-white/70 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-all duration-300 hover:border-gold-400 hover:bg-white/10 active:scale-[0.98];
+}
+
+.btn-outline-navy {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border-2 border-navy-800 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-navy-800 transition-all duration-300 hover:bg-navy-800 hover:text-white dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-navy-900 active:scale-[0.98];
+}
+
+.card-surface {
+  @apply rounded-md border border-navy-100 bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover dark:border-navy-800 dark:bg-navy-900;
+}
+
+.divider-gold {
+  @apply h-[3px] w-16 bg-gold-400;
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.seal {
+  @apply relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gold-400 text-gold-500;
+}
